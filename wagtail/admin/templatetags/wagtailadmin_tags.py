@@ -499,7 +499,7 @@ def bulk_action_choices(context, app_label, model_name):
 
     next_url = get_valid_next_url_from_request(context["request"])
     if not next_url:
-        next_url = context["request"].path
+        next_url = context["request"].get_full_path()
 
     bulk_action_buttons = [
         ListingButton(
